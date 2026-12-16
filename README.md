@@ -17,12 +17,12 @@
 - Quiet stretch. Heads down on something.
 
 ### Recently active repos
-- [claude-qa-skills](https://github.com/yogeshwarkulkarni/claude-qa-skills) Framework-agnostic QA automation skills for Claude Code: API endpoint tests, Playwright POM tests, failure triage · Python
 - [yogeshwarkulkarnipage](https://github.com/yogeshwarkulkarni/yogeshwarkulkarnipage) · HTML
+- [claude-qa-skills](https://github.com/yogeshwarkulkarni/claude-qa-skills) Framework-agnostic QA automation skills for Claude Code: API endpoint tests, Playwright POM tests, failure triage · Python
 - [readmyprofile](https://github.com/yogeshwarkulkarni/readmyprofile) · n/a
 - [PythonPlaywrightProjectAgentPGH](https://github.com/yogeshwarkulkarni/PythonPlaywrightProjectAgentPGH) · Python
 
-*Last refreshed 2026-12-16 06:56 UTC*
+*Last refreshed 2026-12-16 22:08 UTC*
 <!--LIVE:END-->
 
 ---
