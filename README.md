@@ -2,7 +2,7 @@
 
 > A profile that updates itself. Nothing below the line is typed by hand.
 
-**Senior QA Engineer · AI-driven quality engineering** · [LinkedIn](https://www.linkedin.com/in/yogeshwar-kulkarni-b35b3610/)
+**Senior QA Engineer · AI-driven quality engineering** · [Website](https://yogeshwarkulkarni.github.io/yogeshwarkulkarnipage/) · [LinkedIn](https://www.linkedin.com/in/yogeshwar-kulkarni-b35b3610/)
 
 ---
 

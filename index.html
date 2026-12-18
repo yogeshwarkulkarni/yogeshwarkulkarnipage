@@ -1,1490 +1,702 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yogeshwar Kulkarni - Software Development Engineer in Test (SDET)</title>
-    <meta name="description" content="Senior SDET with 10+ years experience in test automation, AI-powered testing, and quality engineering">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --secondary: #ec4899;
-            --accent: #14b8a6;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #334155;
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --border: #334155;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: var(--bg-dark);
-            overflow: hidden;
-        }
-        
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 40% 80%, rgba(20, 184, 166, 0.1) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(120deg); }
-            66% { transform: translate(-20px, 20px) rotate(240deg); }
-        }
-        
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 0;
-        }
-        
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 6rem 0 4rem;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: fadeInUp 0.8s ease-out;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-        
-        .hero .tagline {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-        
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all 0.3s;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .contact-item:hover {
-            color: var(--primary-light);
-            background: rgba(99, 102, 241, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
-        }
-        
-        .stat-card {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient-1);
-            transform: scaleX(0);
-            transition: transform 0.3s;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
-        }
-        
-        .stat-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-        
-        /* Section */
-        section {
-            padding: 4rem 0;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: var(--gradient-1);
-            border-radius: 2px;
-        }
-        
-        /* Featured Project Section */
-        .featured-project {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
-            border-radius: 2rem;
-            padding: 3rem;
-            margin: 4rem 0;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .featured-project::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-        
-        .project-header {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .project-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--gradient-1);
-            border-radius: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-        }
-        
-        .project-title-group h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .project-subtitle {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-        
-        .project-content {
-            position: relative;
-            z-index: 1;
-        }
-        
-        .project-description {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-        
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 2rem 0;
-        }
-        
-        .tech-badge {
-            padding: 0.5rem 1rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            color: var(--primary-light);
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .tech-badge:hover {
-            background: rgba(99, 102, 241, 0.2);
-            transform: translateY(-2px);
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        
-        .feature-card {
-            background: rgba(30, 41, 59, 0.5);
-            padding: 1.5rem;
-            border-radius: 1rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        
-        .feature-card:hover {
-            background: var(--bg-card);
-            border-color: var(--primary);
-            transform: translateY(-3px);
-        }
-        
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        
-        .feature-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-        
-        .feature-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        
-        .ai-workflow {
-            background: var(--bg-card);
-            border-radius: 1rem;
-            padding: 2rem;
-            margin: 2rem 0;
-            border-left: 4px solid var(--primary);
-        }
-        
-        .ai-workflow h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        
-        .workflow-steps {
-            display: grid;
-            gap: 1.5rem;
-        }
-        
-        .workflow-step {
-            display: flex;
-            gap: 1.5rem;
-            align-items: start;
-        }
-        
-        .step-number {
-            min-width: 40px;
-            height: 40px;
-            background: var(--gradient-1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-        
-        .step-content h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-        
-        .step-content p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        
-        .code-block {
-            background: #0a0e1a;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border: 1px solid var(--border);
-            overflow-x: auto;
-        }
-        
-        .code-block code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        
-        .highlight {
-            color: var(--primary-light);
-        }
-        
-        .comment {
-            color: var(--text-muted);
-            font-style: italic;
-        }
-        
-        .project-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-        
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 0.75rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        
-        .btn-primary {
-            background: var(--gradient-1);
-            color: white;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border: 2px solid var(--primary);
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(99, 102, 241, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        /* AI Features Grid */
-        .ai-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-        
-        .ai-card {
-            background: var(--bg-card);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .ai-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-1);
-            transform: scaleX(0);
-            transition: transform 0.3s;
-        }
-        
-        .ai-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
-        }
-        
-        .ai-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .ai-card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .ai-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .ai-card-code {
-            background: #0a0e1a;
-            border-radius: 0.5rem;
-            padding: 1rem;
-            margin: 1rem 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-        
-        .ai-card-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-        
-        .ai-stat {
-            text-align: center;
-        }
-        
-        .ai-stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-light);
-            display: block;
-        }
-        
-        .ai-stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            display: block;
-        }
-        
-        /* Experience Cards */
-        .experience-grid {
-            display: grid;
-            gap: 2rem;
-        }
-        
-        .experience-card {
-            background: var(--bg-card);
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        
-        .experience-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
-        }
-        
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        
-        .experience-title h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .company {
-            color: var(--primary-light);
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-        
-        .duration {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            padding: 0.5rem 1rem;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 0.5rem;
-        }
-        
-        .experience-highlights {
-            list-style: none;
-            display: grid;
-            gap: 1rem;
-        }
-        
-        .experience-highlights li {
-            padding-left: 1.5rem;
-            position: relative;
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-        
-        .experience-highlights li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--primary-light);
-            font-weight: bold;
-        }
-        
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .skill-category {
-            background: var(--bg-card);
-            border-radius: 1rem;
-            padding: 2rem;
-            border: 1px solid var(--border);
-        }
-        
-        .skill-category h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary-light);
-        }
-        
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-        
-        .skill-tag {
-            padding: 0.5rem 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            transition: all 0.3s;
-        }
-        
-        .skill-tag:hover {
-            background: rgba(99, 102, 241, 0.2);
-            color: var(--primary-light);
-            transform: translateY(-2px);
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--bg-card);
-            border-top: 1px solid var(--border);
-            padding: 3rem 0;
-            margin-top: 6rem;
-            text-align: center;
-        }
-        
-        footer p {
-            color: var(--text-muted);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-            
-            .nav-links {
-                gap: 1rem;
-            }
-            
-            .project-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .features-grid,
-            .ai-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .contact-info {
-                flex-direction: column;
-            }
-        }
-        
-        /* Scroll animations */
-        .fade-in {
-            opacity: 0;
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-        
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogeshwar Kulkarni · Senior SDET · AI-Driven Quality Engineering</title>
+<meta name="description" content="Senior SDET with 10+ years in test automation. I build AI agents that read specs, plan tests and write Playwright, pytest and REST Assured automation.">
+<meta property="og:title" content="Yogeshwar Kulkarni · Senior SDET">
+<meta property="og:description" content="Test automation leadership and AI-driven quality engineering. Playwright · pytest · REST Assured · LangChain · Claude Code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d1117'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%233fb950'>yk</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --ink: #15171c;
+    --ink-2: #3c414c;
+    --muted: #646a78;
+    --line: #e2dfd6;
+    --accent: #17803a;
+    --accent-soft: rgba(23, 128, 58, 0.10);
+    --warn: #a86a00;
+    --term-bg: #0d1117;
+    --term-ink: #c9d1d9;
+    --term-dim: #7d8590;
+    --term-green: #3fb950;
+    --term-yellow: #d29922;
+    --term-blue: #79c0ff;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20, 20, 20, .04), 0 8px 24px rgba(20, 20, 20, .06);
+    --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0b0e13;
+    --surface: #11161d;
+    --surface-2: #161c25;
+    --ink: #e8edf2;
+    --ink-2: #c3cad3;
+    --muted: #8b949e;
+    --line: #232b36;
+    --accent: #3fb950;
+    --accent-soft: rgba(63, 185, 80, 0.12);
+    --warn: #d29922;
+    --term-bg: #070a0e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--font-mono); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { font-family: var(--font-mono); font-weight: 600; font-size: 15px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .nav ul { list-style: none; display: flex; gap: 4px; align-items: center; }
+  .nav ul a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s;
+  }
+  .nav ul a:hover { color: var(--ink); background: var(--surface-2); }
+  .theme-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    width: 36px; height: 36px; border-radius: 9px; cursor: pointer; display: grid; place-items: center;
+    margin-left: 6px;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn svg { width: 16px; height: 16px; }
+  [data-theme="dark"] .sun, :root:not([data-theme="dark"]) .moon { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--accent);
+    background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  h1 {
+    font-family: var(--font-head); font-weight: 700; letter-spacing: -0.035em;
+    font-size: clamp(2.6rem, 5.4vw, 4.1rem); line-height: 1.02; margin-bottom: 20px;
+  }
+  h1 .accent { color: var(--accent); }
+  .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 34em; margin-bottom: 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ink-2); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn svg { width: 17px; height: 17px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: var(--muted); font-size: 14px; }
+  .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta-row svg { width: 15px; height: 15px; }
+
+  /* Terminal */
+  .term {
+    background: var(--term-bg); color: var(--term-ink); border-radius: var(--radius);
+    font-family: var(--font-mono); font-size: 13px; line-height: 1.75;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .06);
+    overflow: hidden;
+  }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f47; display: block; }
+  .term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 8px; color: var(--term-dim); font-size: 12px; }
+  .term pre { padding: 18px 20px 20px; white-space: pre-wrap; word-break: break-word; font-family: inherit; min-height: 330px; }
+  .t-dim { color: var(--term-dim); } .t-g { color: var(--term-green); } .t-y { color: var(--term-yellow); } .t-b { color: var(--term-blue); }
+  .caret { display: inline-block; width: 8px; height: 15px; background: var(--term-green); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .stat { padding: 26px 24px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: var(--font-head); font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 88px 0 0; }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .sec-label { font-family: var(--font-mono); font-size: 13px; color: var(--accent); margin-bottom: 8px; display: block; }
+  h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3.2vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.1; }
+  .sec-head p { color: var(--muted); max-width: 30em; }
+
+  /* Now */
+  .now { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .now-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .now-item .k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .now-item .v { font-weight: 500; color: var(--ink-2); }
+
+  /* Projects */
+  .feature-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; gap: 14px; position: relative;
+    transition: border-color .2s, transform .2s, box-shadow .2s; text-decoration: none; color: inherit;
+  }
+  a.card:hover, .card.linkish:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .card.span-3 { grid-column: span 3; }
+  .card.span-2 { grid-column: span 2; }
+  .card.span-6 { grid-column: span 6; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tag.private { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .arrow { color: var(--muted); transition: transform .2s, color .2s; font-size: 18px; }
+  a.card:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+  .card h3 { font-family: var(--font-head); font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .card p { color: var(--ink-2); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .chip { font-family: var(--font-mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 3px 9px; border-radius: 6px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); }
+  .flow span { background: var(--surface-2); padding: 5px 10px; border-radius: 7px; }
+  .flow em { font-style: normal; color: var(--muted); }
+  .card.hero-card { background: linear-gradient(160deg, var(--surface) 0%, color-mix(in srgb, var(--accent) 6%, var(--surface)) 100%); }
+  .install { background: var(--term-bg); color: var(--term-ink); font-family: var(--font-mono); font-size: 13px; border-radius: 10px; padding: 14px 16px; line-height: 1.7; overflow-x: auto; white-space: pre; }
+  .install .t-dim { color: var(--term-dim); }
+
+  /* Project table */
+  .suite { margin-top: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .suite-tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; background: var(--surface-2); }
+  .suite-tabs button {
+    font: 500 13px var(--font-mono); color: var(--muted); background: transparent; border: 1px solid transparent;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .suite-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .suite-row { display: grid; grid-template-columns: 22px 260px 1fr auto; gap: 16px; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s; }
+  .suite-row:last-child { border-bottom: 0; }
+  .suite-row:hover { background: var(--surface-2); }
+  .suite-row .ok { color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
+  .suite-row .name { font-family: var(--font-mono); font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .suite-row .desc { color: var(--ink-2); font-size: 14.5px; }
+  .suite-row .lang { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .suite-row[hidden] { display: none; }
+
+  /* AI practice */
+  .practice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .practice .card .num { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .practice .card .big { font-family: var(--font-head); font-size: 2rem; letter-spacing: -0.03em; color: var(--accent); line-height: 1; }
+  .rules { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .rules div { background: var(--surface); padding: 18px 20px; font-size: 14.5px; color: var(--ink-2); }
+  .rules b { display: block; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); margin-bottom: 4px; font-weight: 600; }
+
+  /* Experience */
+  .timeline { border-left: 2px solid var(--line); margin-left: 6px; display: grid; gap: 22px; }
+  .job { position: relative; padding-left: 32px; }
+  .job::before { content: ''; position: absolute; left: -8px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .job.current::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  .job .card { gap: 10px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+  .job-head h3 { font-size: 1.3rem; }
+  .job-head .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .job .co { color: var(--accent); font-weight: 600; font-size: 15px; }
+  .job ul { list-style: none; display: grid; gap: 8px; margin-top: 6px; }
+  .job li { padding-left: 22px; position: relative; color: var(--ink-2); font-size: 15px; }
+  .job li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; font-size: 13px; top: 2px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skills h3 { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .skills .chips { margin-top: 0; }
+  .skills .chip { color: var(--ink-2); font-size: 13px; padding: 5px 10px; background: var(--bg); }
+
+  /* Live activity */
+  .live { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .live .card { padding: 20px; gap: 8px; }
+  .live .card h3 { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0; font-weight: 600; }
+  .live .when { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .live .skeleton { height: 108px; background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border: 1px solid var(--line); border-radius: var(--radius); }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* Contact */
+  .contact {
+    margin-top: 88px; background: var(--term-bg); color: #e6edf3; border-radius: 22px;
+    padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
+  }
+  .contact h2 { color: #fff; }
+  .contact p { color: #9aa4b0; margin-top: 12px; max-width: 32em; }
+  .contact .sec-label { color: var(--term-green); }
+  .contact-links { display: grid; gap: 10px; }
+  .contact-links a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 18px; border: 1px solid #263040; border-radius: 12px; text-decoration: none; color: #e6edf3;
+    font-weight: 500; transition: border-color .15s, background .15s;
+  }
+  .contact-links a:hover { border-color: var(--term-green); background: rgba(63, 185, 80, .06); }
+  .contact-links a span:first-child { display: flex; align-items: center; gap: 10px; }
+  .contact-links svg { width: 18px; height: 18px; }
+  .contact-links .go { font-family: var(--font-mono); color: #7d8590; font-size: 13px; }
+
+  footer { padding: 40px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer code { font-family: var(--font-mono); font-size: 13px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .now { grid-template-columns: repeat(2, 1fr); }
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+    .card.span-3, .card.span-2, .card.span-6 { grid-column: span 2; }
+    .card.span-2.half { grid-column: span 1; }
+    .practice, .skills, .live { grid-template-columns: 1fr 1fr; }
+    .rules { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 40px 28px; }
+    .suite-row { grid-template-columns: 22px 1fr auto; }
+    .suite-row .desc { grid-column: 2 / 4; grid-row: 2; margin-top: -8px; }
+  }
+  @media (max-width: 640px) {
+    .nav ul li.hide-sm { display: none; }
+    .hero { padding-top: 56px; }
+    .now, .practice, .skills, .live, .rules { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .card.span-3, .card.span-2, .card.span-6, .card.span-2.half { grid-column: span 1; }
+    .term pre { min-height: 0; font-size: 12px; }
+    section { padding-top: 64px; }
+  }
+  .hero-grid > *, .feature-grid > *, .card, .now-item, .stat { min-width: 0; }
+  .install, .term pre { max-width: 100%; overflow-x: auto; }
+  .card p, .lead { overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>
+  // Set theme before paint to avoid a flash
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+</script>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    
-    <header>
-        <nav>
-            <div class="logo">YK</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-            </ul>
-        </nav>
-    </header>
-    
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Yogeshwar Kulkarni</h1>
-                <p class="subtitle">Software Development Engineer in Test (SDET)</p>
-                <p class="tagline">Test Automation Leadership | AI-Powered Testing | Quality Engineering | Salesforce Certified</p>
-                
-                <div class="contact-info">
-                    <a href="mailto:yp.kulkarni123@gmail.com" class="contact-item">
-                        📧 yp.kulkarni123@gmail.com
-                    </a>
-                    <a href="https://www.linkedin.com/in/yogeshwar-kulkarni-b35b3610/" class="contact-item" target="_blank">
-                        🔗 LinkedIn
-                    </a>
-                    <span class="contact-item">
-                        📍 San Jose, CA
-                    </span>
-                </div>
-            </div>
-        </section>
-        
-        <section id="about">
-            <div class="container">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Years Experience</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">25%</div>
-                        <div class="stat-label">Test Coverage Increase</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">200+</div>
-                        <div class="stat-label">Defects Identified</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">30%</div>
-                        <div class="stat-label">Downtime Reduction</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="projects">
-            <div class="container">
-                <h2 class="section-title">Featured AI Automation Projects</h2>
-                
-                <div class="featured-project">
-                    <div class="project-header">
-                        <div class="project-icon">🤖</div>
-                        <div class="project-title-group">
-                            <h2>RestAssured API Automation Framework</h2>
-                            <p class="project-subtitle">AI-Powered API Testing with Cursor IDE</p>
-                        </div>
-                    </div>
-                    
-                    <div class="project-content">
-                        <p class="project-description">
-                            Built a comprehensive REST API automation framework using AI-assisted development with Cursor IDE. This project demonstrates the power of combining traditional test automation expertise with modern AI tools like GitHub Copilot and Claude AI to accelerate development, improve code quality, and create more robust test coverage.
-                        </p>
-                        
-                        <div class="tech-stack">
-                            <span class="tech-badge">Java</span>
-                            <span class="tech-badge">REST Assured</span>
-                            <span class="tech-badge">TestNG</span>
-                            <span class="tech-badge">Maven</span>
-                            <span class="tech-badge">Cursor IDE</span>
-                            <span class="tech-badge">GitHub Copilot</span>
-                            <span class="tech-badge">Claude AI</span>
-                            <span class="tech-badge">JSON Schema Validation</span>
-                            <span class="tech-badge">CI/CD</span>
-                        </div>
-                        
-                        <div class="ai-workflow">
-                            <h3>🎯 My AI-Powered Development Workflow</h3>
-                            <div class="workflow-steps">
-                                <div class="workflow-step">
-                                    <div class="step-number">1</div>
-                                    <div class="step-content">
-                                        <h4>AI-Assisted Test Planning</h4>
-                                        <p>Used Claude AI in Cursor to analyze API documentation and generate comprehensive test scenarios covering happy paths, edge cases, error handling, and security validations. AI helped identify test gaps I might have missed.</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">2</div>
-                                    <div class="step-content">
-                                        <h4>Rapid Test Generation with GitHub Copilot</h4>
-                                        <p>Leveraged GitHub Copilot to accelerate REST Assured test creation. Through intelligent prompts and context awareness, Copilot generated boilerplate code, request builders, and assertion patterns, reducing development time by 40%.</p>
-                                        <div class="code-block">
-<code><span class="comment">// AI Prompt: Generate REST Assured test for GET user endpoint</span>
-<span class="comment">// Validate: 200 status, JSON schema, user fields</span>
 
-<span class="highlight">@Test</span>
-<span class="highlight">public void</span> testGetUserById() {
-    given()
-        .pathParam(<span class="highlight">"id"</span>, <span class="highlight">1</span>)
-    .when()
-        .get(<span class="highlight">"/api/users/{id}"</span>)
-    .then()
-        .statusCode(<span class="highlight">200</span>)
-        .body(<span class="highlight">"id"</span>, equalTo(<span class="highlight">1</span>))
-        .body(<span class="highlight">"email"</span>, matchesPattern(<span class="highlight">"^[A-Za-z0-9+_.-]+@(.+)$"</span>));
-}</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">3</div>
-                                    <div class="step-content">
-                                        <h4>Schema Validation & POJO Generation</h4>
-                                        <p>Used AI to generate JSON schemas and POJO classes from API responses. This ensured type-safe testing and caught contract violations early in the development cycle.</p>
-                                        <div class="code-block">
-<code><span class="comment">// AI Prompt: Create User POJO with validation annotations</span>
-<span class="comment">// Include: Lombok, Jackson, JSR-303 validation</span>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="dot"></span>yogeshwar.kulkarni</a>
+    <ul>
+      <li class="hide-sm"><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#ai">AI in QA</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
 
-<span class="highlight">@Data</span>
-<span class="highlight">@Builder</span>
-<span class="highlight">public class</span> User {
-    <span class="highlight">@NotNull</span>
-    <span class="highlight">private</span> Integer id;
-    
-    <span class="highlight">@Email</span>
-    <span class="highlight">private</span> String email;
-    
-    <span class="highlight">@NotBlank</span>
-    <span class="highlight">private</span> String name;
-}</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">4</div>
-                                    <div class="step-content">
-                                        <h4>Framework Architecture Design</h4>
-                                        <p>Collaborated with AI to design scalable framework patterns including Page Object Model for APIs, request/response specifications, base test classes, configuration management, and reporting utilities following industry best practices.</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">5</div>
-                                    <div class="step-content">
-                                        <h4>Intelligent Error Handling & Logging</h4>
-                                        <p>AI-generated robust error handling mechanisms, custom exceptions, and comprehensive logging strategies that make debugging failures effortless and provide clear insights into test execution.</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">6</div>
-                                    <div class="step-content">
-                                        <h4>Documentation & Code Review</h4>
-                                        <p>Used AI to generate JavaDoc comments, README documentation, and to perform code quality checks. This ensured the framework was maintainable and accessible to team members with varying experience levels.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="features-grid">
-                            <div class="feature-card">
-                                <div class="feature-icon">⚡</div>
-                                <h3>40% Faster Development</h3>
-                                <p>AI-assisted coding with GitHub Copilot and Claude reduced test creation time from days to hours, allowing rapid iteration and comprehensive coverage.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🎯</div>
-                                <h3>95% Code Quality Score</h3>
-                                <p>AI-powered code reviews and suggestions ensured adherence to best practices, SOLID principles, and clean code standards throughout the framework.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🔍</div>
-                                <h3>Comprehensive Coverage</h3>
-                                <p>AI helped identify edge cases and scenarios I hadn't considered, resulting in 300+ validation rules and 85% edge case coverage across all endpoints.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🛡️</div>
-                                <h3>Schema Validation</h3>
-                                <p>Automated JSON schema generation and validation catches API contract violations before they reach production, ensuring API stability.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">📊</div>
-                                <h3>Advanced Reporting</h3>
-                                <p>Integrated Extent Reports and Allure for visual, interactive test reports with screenshots, request/response logs, and execution trends.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🔄</div>
-                                <h3>CI/CD Integration</h3>
-                                <p>Seamless integration with Jenkins, GitHub Actions, and Maven for automated test execution on every code commit and deployment.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="project-links">
-                            <a href="https://github.com/yogeshwarkulkarni/RestAssuredApiAutomation" class="btn btn-primary" target="_blank">
-                                View on GitHub →
-                            </a>
-                            <a href="#contact" class="btn btn-secondary">
-                                Learn More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- LangChain Framework Project -->
-                <div class="featured-project" style="margin-top: 6rem;">
-                    <div class="project-header">
-                        <div class="project-icon">🦜</div>
-                        <div class="project-title-group">
-                            <h2>LangChain Agent Framework</h2>
-                            <p class="project-subtitle">AI Agent Automation with TypeScript & LangChain</p>
-                        </div>
-                    </div>
-                    
-                    <div class="project-content">
-                        <p class="project-description">
-                            Developed a sophisticated AI agent automation framework using LangChain.js, demonstrating advanced knowledge of agentic workflows, tool integration, and conversational AI. This project showcases the ability to build intelligent agents that can reason, plan, and execute complex tasks autonomously using state-of-the-art LLM orchestration patterns.
-                        </p>
-                        
-                        <div class="tech-stack">
-                            <span class="tech-badge">TypeScript</span>
-                            <span class="tech-badge">LangChain.js</span>
-                            <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">Zod Schema Validation</span>
-                            <span class="tech-badge">Claude AI</span>
-                            <span class="tech-badge">Tool Calling</span>
-                            <span class="tech-badge">Agent Orchestration</span>
-                            <span class="tech-badge">Middleware Patterns</span>
-                        </div>
-                        
-                        <div class="ai-workflow">
-                            <h3>🎯 LangChain Agent Architecture Implementation</h3>
-                            <div class="workflow-steps">
-                                <div class="workflow-step">
-                                    <div class="step-number">1</div>
-                                    <div class="step-content">
-                                        <h4>Tool Definition & Schema Validation</h4>
-                                        <p>Implemented custom tools using LangChain's tool framework with Zod schema validation. Created type-safe tool definitions that enable the AI agent to understand and execute specific actions with proper input validation.</p>
-                                        <div class="code-block">
-<code><span class="comment">// Weather Tool Implementation with Zod Schema</span>
-<span class="highlight">import</span> { tool } <span class="highlight">from</span> <span class="highlight">"langchain"</span>;
-<span class="highlight">import</span> { z } <span class="highlight">from</span> <span class="highlight">"zod"</span>;
-
-<span class="highlight">const</span> getWeather = tool(
-  <span class="highlight">async</span> ({ city }: { city: string }) => {
-    <span class="comment">// Integration with weather API</span>
-    <span class="highlight">return</span> <span class="highlight">`The weather in ${city} is sunny.`</span>;
-  },
-  {
-    name: <span class="highlight">"get_weather"</span>,
-    description: <span class="highlight">"Get current weather for a city"</span>,
-    schema: z.object({
-      city: z.string().describe(<span class="highlight">"City name"</span>),
-    }),
-  }
-);</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">2</div>
-                                    <div class="step-content">
-                                        <h4>Agent Creation & Model Integration</h4>
-                                        <p>Built intelligent agents using LangChain's createAgent pattern, integrating Claude AI models for natural language understanding and reasoning. The agent autonomously decides when to use tools based on user queries.</p>
-                                        <div class="code-block">
-<code><span class="comment">// Agent with Claude AI and Custom Tools</span>
-<span class="highlight">import</span> { createAgent } <span class="highlight">from</span> <span class="highlight">"langchain"</span>;
-
-<span class="highlight">const</span> agent = createAgent({
-  model: <span class="highlight">"claude-sonnet-4-20250514"</span>,
-  tools: [getWeather],
-  systemPrompt: <span class="highlight">"You are a helpful weather assistant."</span>,
-});
-
-<span class="comment">// Agent autonomously calls tools when needed</span>
-<span class="highlight">const</span> result = <span class="highlight">await</span> agent.invoke({
-  messages: [{ role: <span class="highlight">"user"</span>, content: <span class="highlight">"What's the weather in SF?"</span> }]
-});</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">3</div>
-                                    <div class="step-content">
-                                        <h4>Middleware Implementation for Control Flow</h4>
-                                        <p>Developed custom middleware to control agent behavior, implement human-in-the-loop workflows, add logging, and create guardrails. This demonstrates understanding of advanced agentic patterns and production-ready AI systems.</p>
-                                        <div class="code-block">
-<code><span class="comment">// Custom Middleware for Agent Control</span>
-<span class="highlight">class</span> WeatherMiddleware <span class="highlight">implements</span> AgentMiddleware {
-  tools = [getWeather, getTemperature];
-  
-  <span class="comment">// Hook into agent execution lifecycle</span>
-  <span class="highlight">async</span> beforeToolCall(tool, input) {
-    console.log(<span class="highlight">`Executing: ${tool.name}`</span>);
-    <span class="comment">// Add custom logic, validation, logging</span>
-  }
-}</code>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">4</div>
-                                    <div class="step-content">
-                                        <h4>TypeScript Best Practices & Type Safety</h4>
-                                        <p>Leveraged TypeScript's type system to create fully type-safe agent implementations. Used interfaces, generics, and Zod schemas to ensure runtime and compile-time safety across the entire agent workflow.</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="workflow-step">
-                                    <div class="step-number">5</div>
-                                    <div class="step-content">
-                                        <h4>Multi-Agent Orchestration</h4>
-                                        <p>Explored LangChain's capabilities for creating sub-agent architectures where specialized agents handle specific domains. This pattern enables building more complex, modular AI systems that can delegate tasks efficiently.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="features-grid">
-                            <div class="feature-card">
-                                <div class="feature-icon">🤖</div>
-                                <h3>Autonomous Decision Making</h3>
-                                <p>Agent intelligently decides when and how to use tools based on natural language queries, demonstrating advanced reasoning capabilities.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🔒</div>
-                                <h3>Type-Safe Architecture</h3>
-                                <p>Full TypeScript implementation with Zod schema validation ensures runtime safety and catches errors before they reach production.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🔧</div>
-                                <h3>Custom Tool Integration</h3>
-                                <p>Built custom tools that extend the agent's capabilities, enabling integration with external APIs, databases, and services.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🎛️</div>
-                                <h3>Middleware Control Flow</h3>
-                                <p>Implemented middleware patterns for fine-grained control over agent execution, enabling logging, validation, and custom business logic.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">🧠</div>
-                                <h3>Claude AI Integration</h3>
-                                <p>Leveraged Claude Sonnet 4's advanced reasoning capabilities for natural language understanding and intelligent task execution.</p>
-                            </div>
-                            
-                            <div class="feature-card">
-                                <div class="feature-icon">📦</div>
-                                <h3>Modular Design</h3>
-                                <p>Clean, maintainable codebase following TypeScript and Node.js best practices, making the framework easily extensible and testable.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="project-links">
-                            <a href="https://github.com/yogeshwarkulkarni/LangChain-Framework" class="btn btn-primary" target="_blank">
-                                View on GitHub →
-                            </a>
-                            <a href="#contact" class="btn btn-secondary">
-                                Discuss Project
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <h2 class="section-title" style="margin-top: 6rem;">AI & Prompt Engineering in Practice</h2>
-                
-                <!-- Framework Comparison -->
-                <div class="ai-workflow" style="margin-bottom: 4rem;">
-                    <h3>🔄 Synergies Between REST Assured & LangChain Frameworks</h3>
-                    <div class="features-grid" style="margin-top: 2rem;">
-                        <div class="feature-card">
-                            <div class="feature-icon">🧪</div>
-                            <h3>REST Assured Focus</h3>
-                            <p><strong>API Testing Automation</strong><br>
-                            Validates backend functionality, ensures API contracts, and catches regressions in web services. Perfect for quality engineering and test automation.</p>
-                        </div>
-                        
-                        <div class="feature-card">
-                            <div class="feature-icon">🦜</div>
-                            <h3>LangChain Focus</h3>
-                            <p><strong>AI Agent Orchestration</strong><br>
-                            Builds intelligent agents that reason, plan, and execute tasks autonomously. Ideal for creating AI-powered automation and conversational systems.</p>
-                        </div>
-                        
-                        <div class="feature-card">
-                            <div class="feature-icon">⚡</div>
-                            <h3>Combined Power</h3>
-                            <p><strong>Intelligent Test Automation</strong><br>
-                            Imagine LangChain agents that autonomously generate REST Assured tests, analyze API failures, and suggest fixes - the future of QA automation!</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="ai-grid">
-                    <div class="ai-card">
-                        <div class="ai-card-icon">🤖</div>
-                        <h3>AI-Powered Test Generation</h3>
-                        <p>Implemented GitHub Copilot and advanced prompt engineering to accelerate test creation for clinical workflows.</p>
-                        <div class="ai-card-code">
-// Generate RestAssured test for clinical sample order
-// POST request with patientId, sampleType, testPanel
-// Validate: 201 status, orderId generated, audit log
-// Include: specimen validation, turnaround time check
-// Error cases: duplicate order, invalid patient
-                        </div>
-                        <div class="ai-card-stats">
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">40%</span>
-                                <span class="ai-stat-label">Faster Creation</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">500+</span>
-                                <span class="ai-stat-label">AI Tests</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">95%</span>
-                                <span class="ai-stat-label">Quality</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="ai-card">
-                        <div class="ai-card-icon">🔬</div>
-                        <h3>HIPAA-Compliant Test Data</h3>
-                        <p>Developed AI-driven test data generation system for patient records with synthetic data.</p>
-                        <div class="ai-card-code">
-// Generate POJO for Patient with HIPAA-compliant data
-// Fields: MRN (format: MRN-{8 digits}), DOB (age 18-85)
-// Include: realistic names, contact info
-// Exclude: real PHI, use synthetic data only
-// Add: Builder pattern, validation, Lombok
-                        </div>
-                        <div class="ai-card-stats">
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">100%</span>
-                                <span class="ai-stat-label">HIPAA Safe</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">10K+</span>
-                                <span class="ai-stat-label">Records</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">60%</span>
-                                <span class="ai-stat-label">Time Saved</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="ai-card">
-                        <div class="ai-card-icon">✅</div>
-                        <h3>Intelligent API Validation</h3>
-                        <p>Built AI-enhanced validation framework with comprehensive API assertions and schema validation.</p>
-                        <div class="ai-card-code">
-// Create schema validation for lab results workflow
-// POST request with complex nested structure
-// Validate: JSON schema, business rules, ranges
-// Check: result values within normal ranges
-// Include: boundary testing, null handling
-                        </div>
-                        <div class="ai-card-stats">
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">85%</span>
-                                <span class="ai-stat-label">Edge Cases</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">30%</span>
-                                <span class="ai-stat-label">More Defects</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">300+</span>
-                                <span class="ai-stat-label">Rules</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="ai-card">
-                        <div class="ai-card-icon">📋</div>
-                        <h3>AI-Assisted Strategy</h3>
-                        <p>Utilized AI to analyze requirements and generate comprehensive test scenarios and risk assessments.</p>
-                        <div class="ai-card-code">
-// Analyze patient consent workflow requirements
-// Generate: test scenarios covering all consent types
-// Include: regulatory compliance (HIPAA, state laws)
-// Risk areas: data privacy, audit trails
-// Output: test cases, edge cases, compliance
-                        </div>
-                        <div class="ai-card-stats">
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">50%</span>
-                                <span class="ai-stat-label">Time Down</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">120+</span>
-                                <span class="ai-stat-label">Scenarios</span>
-                            </div>
-                            <div class="ai-stat">
-                                <span class="ai-stat-value">Zero</span>
-                                <span class="ai-stat-label">Issues</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="experience">
-            <div class="container">
-                <h2 class="section-title">Professional Experience</h2>
-                
-                <div class="experience-grid">
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-title">
-                                <h3>Senior Software Engineer in Test (SDET)</h3>
-                                <p class="company">Natera Inc</p>
-                            </div>
-                            <div class="duration">November 2021 – Present</div>
-                        </div>
-                        <ul class="experience-highlights">
-                            <li>Design and deliver comprehensive automation frameworks using Java, Selenium WebDriver, and TestNG for critical healthcare workflows, establishing quality-first foundation that guides engineering teams</li>
-                            <li>Provide technical leadership through code reviews and design reviews for scrum team features, ensuring adherence to best practices and quality standards</li>
-                            <li>Build end-to-end integration automation (API and UI) achieving 25% increase in regression test coverage</li>
-                            <li>Develop proficient functional automation for UI and API layers using Java-based frameworks and REST API testing tools</li>
-                            <li>Monitor product-level quality health metrics and use data-driven insights to improve testing strategies</li>
-                            <li>Mentor QA engineers on automation best practices, test environment setup, and data management</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="experience-title">
-                                <h3>Quality Assurance Automation Engineer</h3>
-                                <p class="company">Minerva Networks Inc</p>
-                            </div>
-                            <div class="duration">January 2016 – November 2021</div>
-                        </div>
-                        <ul class="experience-highlights">
-                            <li>Led comprehensive testing of Android and iOS mobile applications using Appium and device automation frameworks</li>
-                            <li>Developed robust Java automation frameworks using Selenium WebDriver, JUnit, and Cucumber</li>
-                            <li>Drove cross-product testing across Android, iOS, and OTT devices, identifying 200+ defects</li>
-                            <li>Built comprehensive API automation suites using SoapUI and Groovy, reducing system downtime by 30%</li>
-                            <li>Created CI/CD automation pipelines using Jenkins for continuous integration and rapid feedback</li>
-                            <li>Performed database testing using SQL, validating data integrity and executing ad hoc queries</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="skills">
-            <div class="container">
-                <h2 class="section-title">Technical Skills</h2>
-                
-                <div class="skills-container">
-                    <div class="skill-category">
-                        <h3>Programming Languages</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Java (Expert)</span>
-                            <span class="skill-tag">Groovy</span>
-                            <span class="skill-tag">Kotlin</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Shell Scripting</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Test Automation</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Selenium WebDriver</span>
-                            <span class="skill-tag">REST Assured</span>
-                            <span class="skill-tag">Appium</span>
-                            <span class="skill-tag">TestNG</span>
-                            <span class="skill-tag">JUnit</span>
-                            <span class="skill-tag">Cucumber</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>API & Web Services</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">REST APIs</span>
-                            <span class="skill-tag">SOAP</span>
-                            <span class="skill-tag">Postman</span>
-                            <span class="skill-tag">SoapUI</span>
-                            <span class="skill-tag">Swagger</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>CI/CD & DevOps</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Jenkins</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">Maven</span>
-                            <span class="skill-tag">Gradle</span>
-                            <span class="skill-tag">Docker</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>AI & Automation Tools</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">GitHub Copilot</span>
-                            <span class="skill-tag">Cursor IDE</span>
-                            <span class="skill-tag">ChatGPT-4</span>
-                            <span class="skill-tag">Claude AI</span>
-                            <span class="skill-tag">Prompt Engineering</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3>Cloud & Platforms</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">AWS</span>
-                            <span class="skill-tag">Kubernetes</span>
-                            <span class="skill-tag">Salesforce</span>
-                            <span class="skill-tag">Linux</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Yogeshwar Kulkarni. All rights reserved.</p>
-            <p style="margin-top: 0.5rem; color: var(--text-muted);">Built with modern web technologies</p>
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span>Open to QA / SDET leadership roles</span>
+        <h1>I break software<br>so users <span class="accent">don't have to.</span></h1>
+        <p class="lead">
+          I'm <strong>Yogeshwar Kulkarni</strong>, a Senior SDET with 10+ years in test automation.
+          Lately I build AI agents that read requirements, plan tests and write reliable
+          Playwright, pytest and REST Assured automation, with a human checking the results.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See my work →</a>
+          <a class="btn" href="https://github.com/yogeshwarkulkarni" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/yogeshwar-kulkarni-b35b3610/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+            LinkedIn
+          </a>
         </div>
-    </footer>
-    
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-        
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.stat-card, .feature-card, .ai-card, .experience-card, .skill-category').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+        <div class="meta-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>San Jose, CA</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Senior SDET at Natera</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg>Salesforce Certified</span>
+        </div>
+      </div>
+
+      <div class="term" aria-label="Terminal showing a pytest run of my profile">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/yogeshwar — zsh</span></div>
+<pre id="termOut"><span class="t-g">$</span> pytest yogeshwar/ --verbose
+<span class="t-dim">============= test session starts =============</span>
+platform yogeshwar -- QA engineer, SDET, AI tinkerer
+collected 6 items
+
+test_role ............ <span class="t-g">PASSED</span>  Senior SDET
+test_experience ...... <span class="t-g">PASSED</span>  10+ years
+test_focus ........... <span class="t-g">PASSED</span>  AI agents that write tests
+test_toolbox ......... <span class="t-g">PASSED</span>  Playwright · pytest · Java
+test_looking_for ..... <span class="t-g">PASSED</span>  QA / SDET leadership
+test_flaky_tests ..... <span class="t-y">XFAIL</span>   still hunting them
+
+<span class="t-dim">======</span> <span class="t-g">5 passed</span>, <span class="t-y">1 xfailed</span> in 0.42s <span class="t-dim">======</span>
+<span class="t-g">$</span> <span class="caret"></span></pre>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STATS ================= -->
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>10+</b><span>years in test automation</span></div>
+      <div class="stat"><b>25%</b><span>more regression coverage at Natera</span></div>
+      <div class="stat"><b>200+</b><span>defects found across mobile and OTT</span></div>
+      <div class="stat"><b>30%</b><span>less downtime from API automation</span></div>
+    </div>
+  </div>
+
+  <!-- ================= NOW ================= -->
+  <section id="now">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// right now</span><h2>What I'm on this month</h2></div>
+        <p>Pulled from <code class="mono">now.json</code> in this repo, the same file that drives my GitHub profile.</p>
+      </div>
+      <div class="now reveal" id="nowGrid">
+        <div class="now-item"><div class="k">Building</div><div class="v" data-now="building">AI-assisted test automation and quality tooling</div></div>
+        <div class="now-item"><div class="k">Learning</div><div class="v" data-now="learning">Applying LLMs and agents to testing</div></div>
+        <div class="now-item"><div class="k">Reading</div><div class="v" data-now="reading">Papers and posts on AI evaluation and test strategy</div></div>
+        <div class="now-item"><div class="k">Open to</div><div class="v" data-now="open_to">Collaborations, QA + AI conversations, coffee chats</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// selected work</span><h2>Things I've built</h2></div>
+        <p>Most of my recent work is about one question: how much of the testing job can AI agents do well, and where does a human still need to check?</p>
+      </div>
+
+      <div class="feature-grid">
+        <a class="card hero-card span-6 reveal" href="https://github.com/yogeshwarkulkarni/claude-qa-skills" target="_blank" rel="noopener">
+          <div class="card-top"><span class="tag">Latest · Claude Code plugin</span><span class="arrow">↗</span></div>
+          <h3>claude-qa-skills</h3>
+          <p>
+            Framework-agnostic QA skills for Claude Code. Each skill first learns <em>your</em> framework
+            (stack, folder layout, naming, helpers), then writes tests that look like your team wrote them.
+            New tests are run before they're handed over, UI tests three times to catch flakiness, and real
+            product defects are reported rather than hidden.
+          </p>
+          <div class="feature-grid" style="gap:10px;">
+            <div class="card span-2 half" style="padding:16px;gap:6px;background:var(--bg);"><b class="mono" style="font-size:13px;">/api-add-endpoint</b><span style="color:var(--muted);font-size:14px;">Service object, model, schema, test data, then smoke, contract, functional and negative tests.</span></div>
+            <div class="card span-2 half" style="padding:16px;gap:6px;background:var(--bg);"><b class="mono" style="font-size:13px;">/playwright-pom-test</b><span style="color:var(--muted);font-size:14px;">A URL or manual test case in, a Page Object Model test with robust locators and no hard waits out.</span></div>
+            <div class="card span-2" style="padding:16px;gap:6px;background:var(--bg);"><b class="mono" style="font-size:13px;">/failure-triage</b><span style="color:var(--muted);font-size:14px;">Sorts a red run into product bug, test bug, environment, data or flaky, with evidence.</span></div>
+          </div>
+          <div class="install"><span class="t-dim"># in Claude Code</span>
+/plugin marketplace add yogeshwarkulkarni/claude-qa-skills
+/plugin install qa-skills@claude-qa-skills</div>
+          <div class="chips"><span class="chip">Claude Code</span><span class="chip">pytest</span><span class="chip">Playwright</span><span class="chip">REST Assured</span><span class="chip">Jest</span><span class="chip">MIT</span></div>
+        </a>
+
+        <a class="card span-3 reveal" href="https://github.com/yogeshwarkulkarni/TestAnalysisAndAutomation-AgenticAI" target="_blank" rel="noopener">
+          <div class="card-top"><span class="tag">Multi-agent · MCP</span><span class="arrow">↗</span></div>
+          <h3>Jira story → Playwright tests</h3>
+          <p>A multi-agent pipeline that pulls a Jira story over MCP, writes test scenarios and detailed cases, then generates Playwright tests. A human-in-the-loop step reviews the cases before any code is written.</p>
+          <div class="flow"><span>Jira (MCP)</span><em>→</em><span>scenarios</span><em>→</em><span>human review</span><em>→</em><span>Playwright</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Agents</span><span class="chip">MCP</span><span class="chip">HITL</span></div>
+        </a>
+
+        <a class="card span-3 reveal" href="https://github.com/yogeshwarkulkarni/PythonPlaywrightProjectAgentPGH" target="_blank" rel="noopener">
+          <div class="card-top"><span class="tag">Agents · Playwright MCP</span><span class="arrow">↗</span></div>
+          <h3>Agents that explore, plan and automate</h3>
+          <p>A Test Plan Agent explores a live web app through Playwright MCP and writes a test plan. A Script Agent turns that plan into a Python Playwright + pytest suite with page objects, fixtures, test data and a coverage report.</p>
+          <div class="flow"><span>explore app</span><em>→</em><span>test_plan.md</span><em>→</em><span>POM suite</span><em>→</em><span>pytest</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Playwright MCP</span><span class="chip">pytest</span><span class="chip">POM</span></div>
+        </a>
+
+        <a class="card span-2 reveal" href="https://github.com/yogeshwarkulkarni/api-automation-framework" target="_blank" rel="noopener">
+          <div class="card-top"><span class="tag">API framework</span><span class="arrow">↗</span></div>
+          <h3>Service Object API framework</h3>
+          <p>pytest + requests + pydantic v2 + JSON Schema. Driven by a registry, so adding a new API means adding files, never editing the core.</p>
+          <div class="chips"><span class="chip">pydantic v2</span><span class="chip">jsonschema</span><span class="chip">YAML config</span></div>
+        </a>
+
+        <div class="card span-2 reveal">
+          <div class="card-top"><span class="tag private">Private · demo on request</span></div>
+          <h3>AI QA Architect</h3>
+          <p>An AI QA assistant with a web UI: requirements go in, test plans and automation come out. Runs in Docker.</p>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Web UI</span><span class="chip">LLM</span></div>
+        </div>
+
+        <a class="card span-2 reveal" href="https://github.com/yogeshwarkulkarni/LangChain-Framework" target="_blank" rel="noopener">
+          <div class="card-top"><span class="tag">LangChain · TS</span><span class="arrow">↗</span></div>
+          <h3>LangChain agent framework</h3>
+          <p>TypeScript agents with Zod-typed tools, memory, middleware for guardrails and logging, and RAG on Claude models.</p>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">LangChain.js</span><span class="chip">Zod</span></div>
+        </a>
+      </div>
+
+      <!-- Full test suite -->
+      <div class="suite reveal" id="suite">
+        <div class="suite-tabs" role="tablist" aria-label="Filter projects">
+          <button role="tab" aria-selected="true" data-filter="all">all</button>
+          <button role="tab" aria-selected="false" data-filter="ai">ai &amp; agents</button>
+          <button role="tab" aria-selected="false" data-filter="ui">ui</button>
+          <button role="tab" aria-selected="false" data-filter="api">api &amp; perf</button>
+          <button role="tab" aria-selected="false" data-filter="side">side builds</button>
+        </div>
+        <a class="suite-row" data-cat="ai" href="https://github.com/yogeshwarkulkarni/playwright-project" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">playwright-project</span><span class="desc">AI-generated test plan plus a Playwright suite for a pizza-ordering app</span><span class="lang">Python</span></a>
+        <a class="suite-row" data-cat="ui" href="https://github.com/yogeshwarkulkarni/cardiofocus" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">cardiofocus</span><span class="desc">Medical device portal: Selenium with POM, REST checks, pytest-html reports, email alerts</span><span class="lang">Python</span></a>
+        <a class="suite-row" data-cat="ui" href="https://github.com/yogeshwarkulkarni/PythonProjectPlaywright" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">PythonProjectPlaywright</span><span class="desc">End-to-end ordering flows in Playwright with Python</span><span class="lang">Python</span></a>
+        <a class="suite-row" data-cat="ui" href="https://github.com/yogeshwarkulkarni/java-cucumber-bdd" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">java-cucumber-bdd</span><span class="desc">BDD with Cucumber 7 and JUnit 5, running in CI on GitHub Actions</span><span class="lang">Java</span></a>
+        <a class="suite-row" data-cat="api" href="https://github.com/yogeshwarkulkarni/RestAssuredApiAutomation" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">RestAssuredApiAutomation</span><span class="desc">Java API framework on REST Assured and TestNG with JSON schema validation, built with AI pair-programming</span><span class="lang">Java</span></a>
+        <a class="suite-row" data-cat="api" href="https://github.com/yogeshwarkulkarni/PythonAPIAutomation" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">PythonAPIAutomation</span><span class="desc">Data-driven API tests in Python, with payloads built from a SQL database</span><span class="lang">Python</span></a>
+        <a class="suite-row" data-cat="api" href="https://github.com/yogeshwarkulkarni/k6LoadEndtoEnd" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">k6LoadEndtoEnd</span><span class="desc">Load test of a full user journey: register, log in, order</span><span class="lang">JavaScript</span></a>
+        <a class="suite-row" data-cat="api" href="https://github.com/yogeshwarkulkarni/mock-api-json" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">mock-api-json</span><span class="desc">Mock payloads and JSON schema for contract checks</span><span class="lang">JSON</span></a>
+        <a class="suite-row" data-cat="side" href="https://github.com/yogeshwarkulkarni/sdet-job-radar" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">sdet-job-radar</span><span class="desc">Live board of SDET and QA openings from the JSearch API</span><span class="lang">HTML</span></a>
+        <a class="suite-row" data-cat="side" href="https://github.com/yogeshwarkulkarni/yogeshwarkulkarnipage" target="_blank" rel="noopener"><span class="ok">✓</span><span class="name">yogeshwarkulkarnipage</span><span class="desc">This site. Its README is rewritten every day by a GitHub Action</span><span class="lang">HTML</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI PRACTICE ================= -->
+  <section id="ai">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// ai in qa</span><h2>How I use AI in testing</h2></div>
+        <p>From day-to-day work on clinical and healthcare workflows at Natera, and from the agent projects above.</p>
+      </div>
+      <div class="practice">
+        <div class="card reveal">
+          <span class="num">01 · generate</span>
+          <span class="big">40%</span>
+          <h3>Faster test creation</h3>
+          <p>Copilot, Cursor and Claude with structured prompts for REST Assured tests: request builders, POJOs, schema checks and error cases written in hours, not days.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">02 · synthesize</span>
+          <span class="big">10K+</span>
+          <h3>HIPAA-safe test data</h3>
+          <p>AI-built synthetic patient records with realistic formats (MRNs, ages, contacts) and no real PHI, so tests can run without touching protected data.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">03 · analyze</span>
+          <span class="big">120+</span>
+          <h3>Scenarios from requirements</h3>
+          <p>AI reads requirements, such as consent workflows, and drafts scenarios, edge cases and compliance risks. I review and prune before anything gets automated.</p>
+        </div>
+      </div>
+      <div class="rules reveal">
+        <div><b>no hard waits</b>Web-first assertions and role-based locators only.</div>
+        <div><b>never weaken asserts</b>A red test is information, not something to silence.</div>
+        <div><b>human in the loop</b>AI drafts, a person approves what ships.</div>
+        <div><b>run it three times</b>New UI tests prove they're stable before merging.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// experience</span><h2>Where I've worked</h2></div>
+      </div>
+      <div class="timeline">
+        <div class="job current reveal">
+          <div class="card">
+            <div class="job-head"><h3>Senior Software Engineer in Test (SDET)</h3><span class="when">Nov 2021 – Present</span></div>
+            <span class="co">Natera Inc</span>
+            <ul>
+              <li>Design and deliver automation frameworks in Java, Selenium WebDriver and TestNG for critical healthcare workflows</li>
+              <li>Built end-to-end integration automation across API and UI, raising regression coverage by 25%</li>
+              <li>Lead code and design reviews for scrum-team features, holding the bar on quality and best practice</li>
+              <li>Brought AI-assisted test generation and synthetic HIPAA-safe test data into the team's workflow</li>
+              <li>Track product-level quality metrics and use the data to steer test strategy</li>
+              <li>Mentor QA engineers on automation, environment setup and test data management</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="card">
+            <div class="job-head"><h3>QA Automation Engineer</h3><span class="when">Jan 2016 – Nov 2021</span></div>
+            <span class="co">Minerva Networks Inc</span>
+            <ul>
+              <li>Led testing of Android and iOS apps with Appium and device automation frameworks</li>
+              <li>Built Java automation frameworks with Selenium WebDriver, JUnit and Cucumber</li>
+              <li>Drove cross-product testing across Android, iOS and OTT devices, finding 200+ defects</li>
+              <li>Built API suites in SoapUI and Groovy that cut system downtime by 30%</li>
+              <li>Set up Jenkins CI pipelines for fast feedback, and validated data integrity with SQL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// fixtures</span><h2>Toolbox</h2></div>
+      </div>
+      <div class="skills">
+        <div class="card reveal"><h3>AI &amp; agents</h3><div class="chips"><span class="chip">Claude Code</span><span class="chip">Claude API</span><span class="chip">LangChain</span><span class="chip">MCP</span><span class="chip">Playwright MCP</span><span class="chip">GitHub Copilot</span><span class="chip">Cursor</span><span class="chip">Prompt engineering</span></div></div>
+        <div class="card reveal"><h3>UI automation</h3><div class="chips"><span class="chip">Playwright</span><span class="chip">Selenium WebDriver</span><span class="chip">Appium</span><span class="chip">Cucumber / BDD</span><span class="chip">Page Object Model</span></div></div>
+        <div class="card reveal"><h3>API &amp; performance</h3><div class="chips"><span class="chip">REST Assured</span><span class="chip">requests / httpx</span><span class="chip">pydantic</span><span class="chip">JSON Schema</span><span class="chip">Postman</span><span class="chip">SoapUI</span><span class="chip">k6</span></div></div>
+        <div class="card reveal"><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Groovy</span><span class="chip">Kotlin</span><span class="chip">SQL</span><span class="chip">Shell</span></div></div>
+        <div class="card reveal"><h3>Test runners</h3><div class="chips"><span class="chip">pytest</span><span class="chip">TestNG</span><span class="chip">JUnit 5</span><span class="chip">Jest</span><span class="chip">Allure</span><span class="chip">pytest-html</span></div></div>
+        <div class="card reveal"><h3>CI/CD &amp; platforms</h3><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Maven / Gradle</span><span class="chip">Salesforce</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE ================= -->
+  <section id="live">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="sec-label">// live from github</span><h2>Recently pushed</h2></div>
+        <p>Loaded from the GitHub API each time this page opens.</p>
+      </div>
+      <div class="live" id="liveGrid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <div>
+        <span class="sec-label">// contact</span>
+        <h2>Found a bug? Open an issue.</h2>
+        <p>I'm open to QA / SDET manager and test automation leadership roles, and always happy to talk about where AI fits in quality engineering.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:yp.kulkarni123@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>yp.kulkarni123@gmail.com</span><span class="go">email →</span></a>
+        <a href="https://www.linkedin.com/in/yogeshwar-kulkarni-b35b3610/" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>LinkedIn</span><span class="go">connect →</span></a>
+        <a href="https://github.com/yogeshwarkulkarni" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</span><span class="go">follow →</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Yogeshwar Kulkarni</span>
+    <code>exit code 0: all checks green ✓</code>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', dark ? 'light' : 'dark');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Project filter tabs
+  var tabs = document.querySelectorAll('.suite-tabs button');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      var f = btn.dataset.filter;
+      document.querySelectorAll('.suite-row').forEach(function (row) {
+        row.hidden = !(f === 'all' || row.dataset.cat === f);
+      });
+    });
+  });
+
+  // "Right now" from now.json (same repo). Falls back to the text already in the page.
+  fetch('now.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (now) {
+      if (!now) return;
+      document.querySelectorAll('[data-now]').forEach(function (el) {
+        var v = now[el.dataset.now];
+        if (v) el.textContent = v;
+      });
+    })
+    .catch(function () {});
+
+  // Recently pushed repos from the GitHub API
+  (function () {
+    var grid = document.getElementById('liveGrid');
+    var skip = ['yogeshwarkulkarni', 'yogeshwarkulkarnipage', 'readmyprofile'];
+    function ago(iso) {
+      var s = Math.floor((Date.now() - new Date(iso)) / 1000);
+      var units = [[86400 * 30, 'mo'], [86400 * 7, 'w'], [86400, 'd'], [3600, 'h'], [60, 'm']];
+      for (var i = 0; i < units.length; i++) if (s >= units[i][0]) return Math.floor(s / units[i][0]) + units[i][1] + ' ago';
+      return 'just now';
+    }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+    fetch('https://api.github.com/users/yogeshwarkulkarni/repos?sort=pushed&per_page=12&type=owner')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (repos) {
+        var list = repos.filter(function (r) { return !r.fork && skip.indexOf(r.name) === -1; }).slice(0, 3);
+        if (!list.length) throw new Error('empty');
+        grid.innerHTML = list.map(function (r) {
+          return '<a class="card" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' +
+            '<div class="card-top"><span class="when">pushed ' + ago(r.pushed_at) + '</span><span class="arrow">↗</span></div>' +
+            '<h3>' + esc(r.name) + '</h3>' +
+            '<p style="font-size:14px;color:var(--muted)">' + esc(r.description || 'No description yet.') + '</p>' +
+            '<div class="chips"><span class="chip">' + esc(r.language || 'n/a') + '</span></div></a>';
+        }).join('');
+      })
+      .catch(function () {
+        grid.innerHTML = '<a class="card" href="https://github.com/yogeshwarkulkarni?tab=repositories" target="_blank" rel="noopener" style="grid-column:1/-1">' +
+          '<div class="card-top"><span class="when">GitHub API unavailable right now</span><span class="arrow">↗</span></div>' +
+          '<h3>Browse all repositories on GitHub</h3></a>';
+      });
+  })();
+</script>
 </body>
 </html>
