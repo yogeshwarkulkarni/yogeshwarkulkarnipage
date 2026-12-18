@@ -8,10 +8,10 @@
 
 <!--LIVE:START-->
 ### Right now
-- **Building:** AI-assisted test automation and quality tooling
+- **Building:** AI QA Architect, an open-source AI QA platform (agents, MCP, skills)
 - **Learning:** Applying LLMs and agents to testing
 - **Reading:** Papers and posts on AI evaluation and test strategy
-- **Open to:** Collaborations, QA + AI conversations, coffee chats
+- **Open to:** Contributors to AI QA Architect, QA + AI conversations, coffee chats
 
 ### Last commits
 - Quiet stretch. Heads down on something.
@@ -22,7 +22,7 @@
 - [readmyprofile](https://github.com/yogeshwarkulkarni/readmyprofile) · n/a
 - [PythonPlaywrightProjectAgentPGH](https://github.com/yogeshwarkulkarni/PythonPlaywrightProjectAgentPGH) · Python
 
-*Last refreshed 2026-12-17 18:54 UTC*
+*Last refreshed 2026-12-18 00:21 UTC*
 <!--LIVE:END-->
 
 ---
